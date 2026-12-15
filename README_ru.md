@@ -6,6 +6,7 @@
 
 ### Поддерживаемые версии PHP
 
+- PHP-FPM 8.6.0
 - PHP-FPM 8.5.12
 - PHP-FPM 8.4.27
 - PHP-FPM 8.3.36
@@ -93,7 +94,7 @@ sudo vim /etc/hosts
 
 ```
 cp mysql.env.example mysql.env
-cp docker/nginx/config/templates/site.test.conf-php-85 docker/nginx/config/site.test.conf
+cp docker/nginx/config/templates/site.test.conf-php-86 docker/nginx/config/site.test.conf
 mkdir -p projects/site.test
 echo '<?php echo phpversion();' > projects/site.test/index.php
 make up

@@ -78,7 +78,7 @@ class ConfigManager:
                 'main_host': 'normalsite.test',
                 'redirect_aliases': ['www.normalsite.test'],
                 'aliases': ['api.normalsite.test'],
-                'php_version': 'php-85',
+                'php_version': 'php-86',
                 'https': False
             }
         }
@@ -129,7 +129,7 @@ class ConfigManager:
         """Get list of PHP servers needed based on config"""
         servers = set()
         for site_data in self.get_hosts(config).values():
-            php_version = site_data.get('php_version', 'php-85')
+            php_version = site_data.get('php_version', 'php-86')
             servers.add(php_version)
         return sorted(list(servers))
 
@@ -226,7 +226,7 @@ class ConfigManager:
 
     def generate_https_config(self, host_data, socket_mode=False):
         """Generate HTTPS nginx config with self-signed certificate"""
-        php_version = host_data.get('php_version', 'php-85')
+        php_version = host_data.get('php_version', 'php-86')
         main_host = host_data['main_host']
         redirect_aliases = host_data.get('redirect_aliases', [])
         aliases = host_data.get('aliases', [])
@@ -589,7 +589,7 @@ class ConfigManager:
 
         # Generate nginx configs
         for host, host_data in hosts.items():
-            nginx_config = self.generate_nginx_config(host_data, host_data.get('php_version', 'php-85'), socket_mode)
+            nginx_config = self.generate_nginx_config(host_data, host_data.get('php_version', 'php-86'), socket_mode)
             if nginx_config:
                 config_file = f'{self.nginx_config_dir}/{host_data["main_host"]}.conf'
                 with open(config_file, 'w') as f:

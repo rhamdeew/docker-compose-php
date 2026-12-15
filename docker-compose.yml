@@ -48,16 +48,16 @@ services:
     image: adminer
     restart: unless-stopped
 
-  php-85:
-    build: ./docker/php-85/build
-    image: php-85
+  php-86:
+    build: ./docker/php-86/build
+    image: php-86
     restart: unless-stopped
     env_file:
       - mysql.env
     volumes:
-      - ./docker/php-85/config/msmtprc:/etc/msmtprc:ro
-      - ./docker/php-85/config/php.ini:/usr/local/etc/php/conf.d/my.ini:ro
-      - ./docker/php-85/config/www.conf:/usr/local/etc/php-fpm.d/www.conf:ro
-      - ./docker/php-85/composer/:/root/.composer/
+      - ./docker/php-86/config/msmtprc:/etc/msmtprc:ro
+      - ./docker/php-86/config/php.ini:/usr/local/etc/php/conf.d/my.ini:ro
+      - ./docker/php-86/config/www.conf:/usr/local/etc/php-fpm.d/www.conf:ro
+      - ./docker/php-86/composer/:/root/.composer/
       - ./projects/:/srv/projects/
     logging: *default-logging
